@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Launch Local AI Manager from a checkout or installed support directory."""
+
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+for candidate in (ROOT / "src", ROOT / "lib"):
+    if (candidate / "local_ai_manager").is_dir():
+        sys.path.insert(0, str(candidate))
+        break
+else:
+    raise SystemExit("Local AI Manager source package is missing; reinstall the application.")
+
+from local_ai_manager.cli import main
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

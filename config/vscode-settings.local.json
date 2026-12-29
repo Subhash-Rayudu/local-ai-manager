@@ -1,0 +1,7 @@
+{
+  "telemetry.telemetryLevel": "off",
+  "continue.telemetryEnabled": false,
+  "continue.enableTabAutocomplete": false,
+  "continue.enableNextEdit": false,
+  "continue.pauseCodebaseIndexOnStart": true
+}

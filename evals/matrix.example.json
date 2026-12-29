@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "candidates": [
+    {
+      "id": "qwen-general-no-thinking",
+      "profile": "qwen-general",
+      "options": {
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "seed": 42,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    {
+      "id": "qwen-general-thinking",
+      "profile": "qwen-general",
+      "options": {
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "seed": 42,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      }
+    },
+    {
+      "id": "qwen-code-deterministic",
+      "profile": "qwen-code",
+      "options": {
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "seed": 42,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    {
+      "id": "qwen-code-low-temperature",
+      "profile": "qwen-code",
+      "options": {
+        "temperature": 0.1,
+        "max_tokens": 128,
+        "seed": 42,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    {
+      "id": "qwen-strong-no-thinking",
+      "profile": "qwen-strong",
+      "options": {
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "seed": 42,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    {
+      "id": "qwen-fast",
+      "profile": "qwen-fast",
+      "options": {
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "seed": 42,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    {
+      "id": "nemotron-agent",
+      "profile": "nemotron-agent",
+      "options": {
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "seed": 42,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    }
+  ]
+}

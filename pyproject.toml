@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-ai-manager"
+version = "1.0.0"
+description = "Private local llama.cpp service manager for macOS"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+web = [
+    "ddgs>=9.5,<10; python_version >= '3.10'",
+    "duckduckgo_search==7.5.3; python_version < '3.10'",
+    "typing_extensions>=4.7; python_version < '3.10'",
+]
+
+[project.scripts]
+local-ai = "local_ai_manager.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

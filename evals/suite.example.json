@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "defaults": {
+    "temperature": 0.0,
+    "max_tokens": 128,
+    "seed": 42,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "cases": [
+    {
+      "id": "instruction-following",
+      "prompt": "Reply with exactly the word BLUE and nothing else.",
+      "check": {
+        "type": "exact",
+        "value": "BLUE"
+      }
+    },
+    {
+      "id": "arithmetic",
+      "prompt": "Compute (137 * 19) - 452. Output only the integer, with no punctuation or explanation.",
+      "check": {
+        "type": "exact",
+        "value": "2151"
+      }
+    },
+    {
+      "id": "structured-json",
+      "prompt": "Two notebooks cost 350 cents each and one pen costs 125 cents. Return exactly one JSON object with integer fields item_count and total_cents. Do not include markdown.",
+      "check": {
+        "type": "json_equals",
+        "value": {
+          "item_count": 3,
+          "total_cents": 825
+        }
+      }
+    },
+    {
+      "id": "coding-merge-intervals",
+      "prompt": "Write a Python function merge_intervals(intervals) for inclusive integer intervals. Sort the intervals and merge overlaps and touching ranges, so [1, 2] and [3, 4] become [1, 4]. Do not mutate the input or its nested lists. Return only the function code.",
+      "check": {
+        "type": "manual"
+      }
+    },
+    {
+      "id": "agent-tool-call",
+      "prompt": "Call record_color with color set to blue. Do not answer in prose.",
+      "options": {
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "record_color",
+              "description": "Record the chosen color for this harmless evaluation.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "red",
+                      "blue"
+                    ]
+                  }
+                },
+                "required": [
+                  "color"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "check": {
+        "type": "tool_call",
+        "name": "record_color",
+        "arguments": {
+          "color": "blue"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.app/
+*.backup.*
+config.json
+*.gguf
+.venv/
+venv/
+.coverage
+coverage.xml

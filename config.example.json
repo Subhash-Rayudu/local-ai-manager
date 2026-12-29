@@ -1,0 +1,75 @@
+{
+  "host": "127.0.0.1",
+  "port": 1234,
+  "threads": 6,
+  "context_size": 4096,
+  "max_loaded_models": 1,
+  "offline": true,
+  "web_access": false,
+  "start_at_login": true,
+  "prevent_sleep_on_ac": true,
+  "binary": "~/Developer/local-ai-manager/third_party/llama.cpp/build/bin/llama",
+  "models_directory": "~/Library/Application Support/LocalAI/models",
+  "profiles": {
+    "qwen-general": {
+      "name": "Qwen3.5 2B - General",
+      "file": "qwen-general/Qwen3.5-2B-Q4_K_M.gguf",
+      "continue": {
+        "defaultCompletionOptions": {
+          "maxTokens": 512,
+          "temperature": 0.2
+        }
+      }
+    },
+    "qwen-code": {
+      "name": "Qwen2.5 Coder 1.5B - Code",
+      "file": "qwen-code/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "continue": {
+        "defaultCompletionOptions": {
+          "maxTokens": 768,
+          "temperature": 0.1
+        }
+      }
+    },
+    "qwen-strong": {
+      "name": "Qwen3.5 4B - Deep Tasks",
+      "file": "qwen-strong/Qwen3.5-4B-Q4_K_M.gguf",
+      "continue": {
+        "defaultCompletionOptions": {
+          "maxTokens": 1024,
+          "temperature": 0.1
+        }
+      }
+    },
+    "qwen-fast": {
+      "name": "Qwen3.5 0.8B - Fast",
+      "file": "qwen-fast/Qwen3.5-0.8B-Q4_0.gguf",
+      "continue": {
+        "defaultCompletionOptions": {
+          "maxTokens": 256,
+          "temperature": 0.1
+        },
+        "extraBodyProperties": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        }
+      }
+    },
+    "nemotron-agent": {
+      "name": "Nemotron Bolt E2B - Agent",
+      "file": "nemotron-agent/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+      "continue": {
+        "defaultCompletionOptions": {
+          "maxTokens": 1024,
+          "temperature": 0.1
+        },
+        "extraBodyProperties": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        }
+      }
+    }
+  }
+}

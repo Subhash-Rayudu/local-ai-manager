@@ -1,0 +1,9 @@
+name: Local Web Research
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: Local Web Research
+    command: "/path/to/LocalAI/web-venv/bin/python"
+    args:
+      - "-m"
+      - "local_ai_manager.web_mcp"
